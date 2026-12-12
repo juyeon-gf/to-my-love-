@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Ada surat untukmu ✉️</title>
+<meta name="claude:search" content="Halaman surat cinta digital berbahasa Indonesia dengan nuansa pastel lembut. Amplop diketuk, lalu diminta PIN 4 angka. Setelah PIN benar, bunga mawar, kamelia, dan forget-me-not berhamburan lalu membentuk hati, kemudian surat cinta muncul dan diketik dengan tulisan tangan, diiringi lagu.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500&family=Dancing+Script:wght@600&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#4a3a3d;--rose:#d98ea0;--gold:#b9975b;--paper:#fffaf7;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--ink:#4a3a3d}}
+:root[data-theme="dark"]{--ink:#4a3a3d}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;background:#fbeaea;color:var(--ink);font-family:"Cormorant Garamond",Georgia,serif}
+button{font:inherit;color:inherit}
+
+/* latar pastel lembut */
+#bg{position:fixed;inset:0;z-index:0;overflow:hidden;background:linear-gradient(165deg,#fdf1ee 0%,#f9e4e8 48%,#ece4f4 100%)}
+.blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;animation:drift 24s ease-in-out infinite alternate}
+.b1{width:60vmax;height:60vmax;left:-20vmax;top:-15vmax;background:#f7d6de}
+.b2{width:55vmax;height:55vmax;right:-22vmax;top:10vh;background:#e6dff3;animation-delay:-6s}
+.b3{width:50vmax;height:50vmax;left:-10vmax;bottom:-25vmax;background:#e4ecdf;animation-delay:-12s}
+.b4{width:35vmax;height:35vmax;right:-8vmax;bottom:-12vmax;background:#fbe8da;opacity:.5;animation-delay:-3s}
+@keyframes drift{to{transform:translate(6vmax,-4vmax) scale(1.12)}}
+#grain{position:absolute;inset:0;opacity:.08;mix-blend-mode:multiply;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+
+/* layar */
+.scr{position:fixed;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .9s}
+body[data-s="env"] #env,body[data-s="pin"] #pinScr{opacity:1;pointer-events:auto}
+#env{gap:30px;cursor:pointer}
+.env{position:relative;width:min(76vw,320px);aspect-ratio:1.35;background:#f7e3df;border-radius:6px;box-shadow:0 18px 40px rgba(170,100,115,.28);animation:float 4s ease-in-out infinite}
+.env::before{content:"";position:absolute;inset:0;background:#f1d3d1;border-radius:6px;clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%)}
+.flap{position:absolute;left:0;right:0;top:0;height:58%;background:#f4d9d6;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .9s}
+body.opening .flap{transform:rotateX(180deg)}
+.seal{position:absolute;left:50%;top:52%;width:44px;height:44px;margin:-22px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e6a0aa,#c4697c);display:grid;place-items:center;color:#fff;font-size:22px;box-shadow:0 3px 8px rgba(120,50,70,.35);transition:opacity .4s}
+body.opening .seal{opacity:0}
+.tag{position:absolute;left:50%;bottom:11%;transform:translateX(-50%);background:#fffaf5;padding:6px 20px;text-align:center;box-shadow:0 2px 6px rgba(0,0,0,.1);white-space:nowrap}
+.tag small{display:block;font-size:11px;letter-spacing:.25em;color:var(--gold);font-family:Georgia,serif}
+.tag b{font-size:24px;font-weight:500;font-style:italic}
+.hint{font-size:18px;letter-spacing:.1em;color:#a98388;animation:pulse 2s infinite}
+@keyframes float{50%{transform:translateY(-8px)}}
+@keyframes pulse{50%{opacity:.45}}
+
+/* PIN */
+#pinScr{gap:14px;padding:20px}
+#pinScr h2{font-size:34px;font-weight:500;font-style:italic}
+#pinScr p{font-family:"Caveat",cursive;font-size:21px;color:#a98388;text-align:center}
+.dots{display:flex;gap:16px;margin:10px 0 2px}
+.dots i{width:16px;height:16px;border-radius:50%;border:1.5px solid var(--rose);transition:background .2s,transform .2s}
+.dots i.on{background:var(--rose);transform:scale(1.1)}
+.dots.bad{animation:shake .45s}
+.dots.bad i{border-color:#c4697c}
+@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+#msg{min-height:24px;font-family:"Caveat",cursive;font-size:20px;color:#c4697c}
+.pad{display:grid;grid-template-columns:repeat(3,64px);gap:12px;margin-top:6px}
+.pad button{height:64px;border-radius:50%;border:1px solid rgba(217,142,160,.5);background:rgba(255,250,247,.7);backdrop-filter:blur(6px);font-size:26px;font-family:"Cormorant Garamond",serif;cursor:pointer;transition:transform .12s,background .2s}
+.pad button:active{transform:scale(.92);background:#f8dfe4}
+.pad button:disabled{opacity:.4}
+.pad .go{background:#f3c4cf;font-weight:600}
+.pad button:focus-visible{outline:2px solid #c4697c;outline-offset:2px}
+
+/* bunga */
+#garden{position:fixed;inset:0;z-index:5;pointer-events:none}
+.fl{position:absolute;left:0;top:0;will-change:transform}
+.fl svg{display:block;width:100%;height:100%}
+#cap{position:fixed;left:0;right:0;bottom:calc(8% + env(safe-area-inset-bottom,0px));z-index:6;text-align:center;font-family:"Dancing Script",cursive;font-size:30px;line-height:1.35;color:#9a5a6a;opacity:0;transition:opacity 1.2s;pointer-events:none;padding:0 20px}
+#cap.show{opacity:1}
+
+/* surat */
+#stage{position:fixed;inset:0;z-index:4;overflow-y:auto;display:flex;justify-content:center;padding:28px 16px 60px;opacity:0;pointer-events:none;transition:opacity 1.4s}
+body[data-s="letter"] #stage{opacity:1;pointer-events:auto}
+.paper{width:min(100%,460px);height:max-content;min-height:calc(100% - 20px);background:rgba(255,251,248,.86);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);border-radius:8px;box-shadow:0 18px 50px rgba(170,110,125,.2);padding:46px 30px 40px;position:relative;transform:translateY(24px) scale(.97);transition:transform 1.6s cubic-bezier(.2,.8,.2,1)}
+body[data-s="letter"] .paper{transform:none}
+h1{text-align:center;font-weight:500;font-style:italic;font-size:42px;line-height:1.1}
+.orn{display:flex;align-items:center;justify-content:center;gap:10px;margin:10px auto 18px;color:var(--gold);width:80%}
+.orn i{flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.date{text-align:center;font-family:"Caveat",cursive;font-size:19px;margin-bottom:22px}
+.to{font-family:"Dancing Script",cursive;font-size:38px;min-height:44px;margin-bottom:14px}
+.body{font-family:"Caveat",cursive;font-size:22px;line-height:1.55;font-weight:500;white-space:pre-line;min-height:60px}
+.sign{font-family:"Dancing Script",cursive;font-size:40px;text-align:right;margin-top:22px;opacity:0;transition:opacity 1.5s}
+.sign.show{opacity:1}
+.caret::after{content:"|";margin-left:1px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+
+
+/* buket samar di pinggir */
+#bouquets{position:fixed;inset:0;z-index:2;pointer-events:none;opacity:0;transition:opacity 2.6s .8s}
+body[data-s="letter"] #bouquets{opacity:1}
+.bq{position:absolute;--s:clamp(240px,58vmin,430px);width:var(--s);height:var(--s)}
+.bq.tl{left:0;top:0}
+.bq.br{right:0;bottom:0;transform:scale(-1,-1)}
+.bq.tr{right:0;top:0;transform:scaleX(-1);--s:clamp(170px,40vmin,300px)}
+.bq.bl{left:0;bottom:0;transform:scaleY(-1);--s:clamp(170px,40vmin,300px)}
+.sway{width:100%;height:100%;transform-origin:0 0;animation:sway 12s ease-in-out infinite alternate}
+.bq svg{width:100%;height:100%;overflow:visible;opacity:.55;filter:saturate(.85);-webkit-mask-image:linear-gradient(135deg,#000 38%,transparent 95%);mask-image:linear-gradient(135deg,#000 38%,transparent 95%)}
+@keyframes sway{to{transform:rotate(1.6deg)}}
+@media (prefers-reduced-motion:reduce){.sway{animation:none}}
+
+#music{position:fixed;right:14px;top:calc(14px + env(safe-area-inset-top,0px));z-index:8;width:40px;height:40px;border-radius:50%;border:1px solid rgba(217,142,160,.6);background:rgba(255,250,247,.85);color:#a98388;font-size:18px;cursor:pointer;display:none}
+#music.on{animation:pulse 2s infinite}
+@media (prefers-reduced-motion:reduce){.blob,.env,.hint,#music.on{animation:none}}
+</style>
+</head>
+<body data-s="env">
+<div id="bg"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="blob b4"></div><div id="grain"></div></div>
+<div id="bouquets" aria-hidden="true"></div>
+<audio id="song" src="about-you.mp3" preload="auto"></audio>
+<input type="file" id="pick" accept="audio/*" hidden>
+<button id="music" type="button" aria-label="Putar atau jeda lagu">♪</button>
+
+<section id="env" class="scr" role="button" tabindex="0" aria-label="Buka surat">
+  <div class="env"><div class="flap"></div><div class="seal">♥</div>
+    <div class="tag"><small>FOR</small><b>Christian</b></div></div>
+  <div class="hint">❦ ketuk untuk membuka ❦</div>
+</section>
+
+<section id="pinScr" class="scr" aria-label="Masukkan PIN">
+  <h2>surat ini dikunci</h2>
+  <p>masukkan 4 angka PIN,<br>lalu tekan enter</p>
+  <div class="dots" id="dots"><i></i><i></i><i></i><i></i></div>
+  <div id="msg" role="alert"></div>
+  <div class="pad" id="pad"></div>
+</section>
+
+<div id="garden" aria-hidden="true"></div>
+<div id="cap" aria-hidden="true">untuk sayangku<br>yang ada di sana 🤍</div>
+
+<main id="stage">
+  <article class="paper">
+    <h1>a love letter</h1>
+    <div class="orn"><i></i>◆<i></i></div>
+    <div class="date">12 desember 2026</div>
+    <div class="to" id="to"></div>
+    <div class="body" id="body"></div>
+    <div class="sign" id="sign">-K</div>
+  </article>
+</main>
+
+<script>
+var PIN="1005";
+var TO="Dearest Christian.";
+var MSG="sayang semangat ya kerjanya nanti. semoga semua urusan dan rezekinya dilancarkan, dimudahkan dari awal sampai akhir. aku bangga sama sayang, selalu.\n\njaga kesehatan ya sayang, jangan sampai sakit. makan yang bener, istirahat yang cukup. kalau sayang capek dan mau cerita, aku selalu siap sedia. aku mau jadi orang pertama yang ada buat sayang.\n\ndi sana jangan gampang percaya sama orang lain ya. fokus aja ke kerjaan dan hal hal yang penting. inget, kalau sayang di sana mau kerja, jadi jangan macem macem. jaga kepercayaan aku sama orang tuamu.\n\njangan lupa berdoa ke tuhan biar semuanya lancar. aku juga bakal selalu doain sayang dari sini.\n\nsatu lagi, jangan lupain aku demi cewek lain ya. aku percaya sama sayang.\naku sayang selalu sama sayang. see ya 6 bulan lagi, sayangku.\n\nlove u sayang, love u so much. semangat sayangkuu, aku sayang sama mu lebih dari yang bisa aku tulis di surat ini 🤍";
+
+var $=function(id){return document.getElementById(id)};
+function setS(s){document.body.setAttribute("data-s",s)}
+
+/* lagu */
+var song=$("song"),mbtn=$("music"),pick=$("pick"),broken=false;
+song.addEventListener("error",function(){broken=true});
+function playSong(){song.volume=.7;var p=song.play();if(p&&p.then)p.then(function(){mbtn.classList.add("on")}).catch(function(){})}
+mbtn.addEventListener("click",function(){
+ if(broken){pick.click();return}
+ if(song.paused){playSong()}else{song.pause();mbtn.classList.remove("on")}});
+pick.addEventListener("change",function(){var f=pick.files[0];if(f){song.src=URL.createObjectURL(f);broken=false;playSong()}});
+song.addEventListener("ended",function(){mbtn.classList.remove("on")});
+
+/* amplop */
+var opened=false;
+function openEnv(){if(opened)return;opened=true;document.body.classList.add("opening");playSong();mbtn.style.display="block";
+ setTimeout(function(){setS("pin")},1200)}
+$("env").addEventListener("click",openEnv);
+$("env").addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();openEnv()}});
+
+/* PIN */
+var buf="",locked=false,dots=$("dots").children,msg=$("msg"),enter;
+(function(){var pad=$("pad"),keys=["1","2","3","4","5","6","7","8","9","b","0","e"];
+ keys.forEach(function(k){var b=document.createElement("button");b.type="button";
+  b.textContent=k==="b"?"⌫":k==="e"?"↵":k;
+  if(k==="e"){b.className="go";b.disabled=true;b.setAttribute("aria-label","Enter");enter=b}
+  if(k==="b")b.setAttribute("aria-label","Hapus");
+  b.addEventListener("click",function(){press(k)});pad.appendChild(b)})})();
+function render(){for(var i=0;i<4;i++)dots[i].classList.toggle("on",i<buf.length);enter.disabled=buf.length<4}
+function press(k){
+ if(document.body.getAttribute("data-s")!=="pin"||locked)return;
+ msg.textContent="";
+ if(k==="b"){buf=buf.slice(0,-1)}
+ else if(k==="e"){submit();return}
+ else if(buf.length<4){buf+=k}
+ render()}
+function submit(){
+ if(buf.length<4)return;
+ if(buf===PIN){locked=true;bloom()}
+ else{var d=$("dots");d.classList.add("bad");msg.textContent="PIN salah, coba lagi.";
+  setTimeout(function(){d.classList.remove("bad");buf="";render()},520)}}
+document.addEventListener("keydown",function(e){
+ if(/^[0-9]$/.test(e.key))press(e.key);
+ else if(e.key==="Backspace")press("b");
+ else if(e.key==="Enter"&&document.body.getAttribute("data-s")==="pin"){e.preventDefault();press("e")}});
+
+/* bunga: rose, kamelia, forget-me-not, baby's breath */
+function circ(n,r,rad,fill,stroke,off){var s="";for(var i=0;i<n;i++){var a=i/n*6.2832+(off||0);
+ s+='<circle cx="'+(Math.cos(a)*rad).toFixed(1)+'" cy="'+(Math.sin(a)*rad).toFixed(1)+'" r="'+r+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="1.2"/>'}return s}
+var ROSE=[["#e58aa0","#d4627f"],["#f0a9b9","#e07f98"],["#d96f88","#bf4a67"]];
+function rose(){var c=ROSE[Math.floor(Math.random()*3)];
+ return '<svg viewBox="-50 -50 100 100">'+circ(6,19,25,c[0],"rgba(255,255,255,.45)",.3)+circ(5,14,12,c[1],"rgba(255,255,255,.35)",.7)+
+ '<circle r="9" fill="'+c[1]+'" stroke="rgba(255,255,255,.4)" stroke-width="1.2"/><path d="M-5 0a5 5 0 1 1 5 5M0 -1.5a2 2 0 1 1 -2 2" fill="none" stroke="rgba(255,255,255,.7)" stroke-width="1.3" stroke-linecap="round"/></svg>'}
+function camellia(){var st="";for(var i=0;i<10;i++){var a=i/10*6.2832;st+='<circle cx="'+(Math.cos(a)*7).toFixed(1)+'" cy="'+(Math.sin(a)*7).toFixed(1)+'" r="2.3" fill="#f2d070"/>'}
+ return '<svg viewBox="-50 -50 100 100">'+circ(7,18,23,"#fff7f5","#f2cdd3",.2)+circ(6,15,13,"#fde6e8","#f2c3cb",.6)+st+'<circle r="3" fill="#e9bb4d"/></svg>'}
+function forget(){return '<svg viewBox="-50 -50 100 100">'+circ(5,13,15,"#b9caf3","#9fb3e6",.4)+'<circle r="6" fill="#fff4c9" stroke="#e8c96a" stroke-width="1.2"/></svg>'}
+function breath(){return '<svg viewBox="-50 -50 100 100"><g fill="#fff" stroke="#e8dce6" stroke-width="1"><circle cx="-14" cy="-8" r="9"/><circle cx="12" cy="-12" r="8"/><circle cx="2" cy="12" r="10"/><circle cx="-18" cy="14" r="6"/><circle cx="20" cy="10" r="6"/></g></svg>'}
+function pickFlower(){var r=Math.random();
+ if(r<.40)return[rose(),1.05];if(r<.70)return[camellia(),1.05];if(r<.92)return[forget(),.78];return[breath(),.8]}
+
+function bloom(){
+ setS("garden");var g=$("garden"),W=innerWidth,H=innerHeight,cx=W/2,cy=H*.46;
+ var sc=Math.min(W*.8/32,H*.6/30),size=Math.max(30,Math.min(56,sc*3.2)),step=size*.62,pts=[];
+ function ring(k,off){var n=Math.max(3,Math.round(92*sc*k/step));
+  for(var i=0;i<n;i++){var t=i/n*6.2832+off,x=16*Math.pow(Math.sin(t),3),
+   y=-(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t));pts.push([cx+x*sc*k,cy+(y-2.5)*sc*k])}}
+ [1,.83,.66,.49,.32,.15].forEach(function(k,i){ring(k,i*.35)});
+ pts.push([cx,cy]);
+ function tf(x,y,r,s){return "translate("+x+"px,"+y+"px) translate(-50%,-50%) rotate("+r+"deg) scale("+s+")"}
+ function mk(){var f=pickFlower(),e=document.createElement("div"),z=size*f[1]*(.9+Math.random()*.4);
+  e.className="fl";e.style.width=e.style.height=z+"px";e.innerHTML=f[0];e.style.transform=tf(cx,cy,0,0);g.appendChild(e);return e}
+ /* bunga pengisi: memenuhi seluruh layar saat berhamburan */
+ var cell=Math.max(size*.85,Math.sqrt(W*H/190)),fill=[];
+ for(var yy=0;yy<H+cell;yy+=cell)for(var xx=0;xx<W+cell;xx+=cell)fill.push({e:mk(),x:xx-cell/2+Math.random()*cell,y:yy-cell/2+Math.random()*cell,r:Math.random()*400-200});
+ var hearts=pts.map(function(p){return{e:mk(),p:p}});
+ g.offsetWidth;
+ /* 1. terlempar memenuhi layar */
+ fill.concat(hearts).forEach(function(o){var e=o.e;
+  if(o.p){o.x=W*(.04+Math.random()*.92);o.y=H*(.05+Math.random()*.9);o.r=Math.random()*400-200}
+  e.style.transition="transform 1s cubic-bezier(.15,.9,.3,1) "+(Math.random()*.5)+"s";
+  e.style.transform=tf(o.x,o.y,o.r,1)});
+ /* 2. tiba-tiba membentuk hati, bunga pengisi menghilang */
+ setTimeout(function(){
+  fill.forEach(function(o){o.e.style.transition="transform .7s ease-in,opacity .6s";o.e.style.opacity=0;o.e.style.transform=tf(o.x,o.y,o.r+60,.2)});
+  hearts.forEach(function(o){o.e.style.transition="transform 1.05s cubic-bezier(.7,0,.2,1) "+(Math.random()*.25)+"s";
+   o.e.style.transform=tf(o.p[0],o.p[1],Math.random()*50-25,1)})},2800);
+ setTimeout(function(){$("cap").classList.add("show")},4200);
+ setTimeout(function(){$("cap").classList.remove("show");g.style.transition="opacity 1.4s,transform 1.4s";g.style.opacity=0;g.style.transform="scale(1.08)"},8000);
+ setTimeout(function(){setS("letter");g.remove();startLetter()},8600);
+}
+
+/* surat */
+function type(el,arr,speed,done){var i=0;el.classList.add("caret");
+ (function step(){if(i<arr.length){el.textContent+=arr[i++];
+  if(el.id==="body")$("stage").scrollTop=$("stage").scrollHeight;
+  setTimeout(step,/[.,\n]/.test(arr[i-1])?speed*6:speed)}
+ else{el.classList.remove("caret");if(done)done()}})()}
+function startLetter(){setTimeout(function(){
+ type($("to"),Array.from(TO),90,function(){
+  type($("body"),Array.from(MSG),32,function(){
+   $("sign").classList.add("show");$("stage").scrollTo({top:99999,behavior:"smooth"})})})},1500)}
+
+/* buket bunga + tangkai di pinggir */
+(function(){
+ var O=[-15,-15];
+ function q(t,c,T){var u=1-t;return[u*u*O[0]+2*u*t*c[0]+t*t*T[0],u*u*O[1]+2*u*t*c[1]+t*t*T[1]]}
+ function ang(t,c,T){var dx=2*(1-t)*(c[0]-O[0])+2*t*(T[0]-c[0]),dy=2*(1-t)*(c[1]-O[1])+2*t*(T[1]-c[1]);return Math.atan2(dy,dx)*57.2958}
+ function put(svg,x,y,z,r){return '<g transform="rotate('+r+' '+x+' '+y+')">'+svg.replace('<svg viewBox="-50 -50 100 100">','<svg x="'+(x-z/2)+'" y="'+(y-z/2)+'" width="'+z+'" height="'+z+'" viewBox="-50 -50 100 100" overflow="visible">')+'</g>'}
+ var LEAF="M0 0Q9-9 22 0Q9 9 0 0Z",FN={rose:rose,camellia:camellia,forget:forget},RANK={breath:0,forget:1,camellia:2,rose:3};
+ var items=[["rose",[250,78],[110,0],84],["camellia",[150,170],[60,60],76],["rose",[64,262],[0,120],70],
+  ["forget",[312,160],[190,40],46],["forget",[208,30],[100,-20],42],["forget",[28,345],[-20,170],44],
+  ["breath",[110,215],[20,100],0],["breath",[262,150],[135,45],0]];
+ var stems="",leaves="",heads=[[],[],[],[]];
+ items.forEach(function(it,k){var T=it[1],c=it[2];
+  stems+='<path d="M-15 -15Q'+c[0]+' '+c[1]+' '+T[0]+' '+T[1]+'" fill="none" stroke="#9db394" stroke-width="2.6" stroke-linecap="round"/>';
+  if(it[0]==="rose"||it[0]==="camellia"){[.3,.5,.7].forEach(function(t,i){var p=q(t,c,T),a=ang(t,c,T)+(i%2?-55:55);
+   leaves+='<path transform="translate('+p[0].toFixed(1)+' '+p[1].toFixed(1)+') rotate('+a.toFixed(1)+') scale(1.25)" d="'+LEAF+'" fill="'+(i%2?"#b9cdb1":"#a9bfa0")+'"/>'})}
+  if(it[0]==="breath"){[1,.8].forEach(function(t){var p=q(t,c,T);heads[0].push(put(breath(),p[0],p[1],48,k*40))})}
+  else heads[RANK[it[0]]].push(put(FN[it[0]](),T[0],T[1],it[3],k*37))});
+ var svg='<div class="sway"><svg viewBox="-20 -20 440 440">'+stems+leaves+heads.map(function(h){return h.join("")}).join("")+'</svg></div>';
+ $("bouquets").innerHTML=["tl","br","tr","bl"].map(function(c){return '<div class="bq '+c+'">'+svg+'</div>'}).join("");
+})();
+</script>
+</body>
+</html>
